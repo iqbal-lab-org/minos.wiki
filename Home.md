@@ -40,7 +40,9 @@ minos adjudicate --reads reads1.fq --reads reads2.fq out ref.fasta calls1.vcf ca
 
 where `reads1.fq` and `reads2.fq` are FASTQ files of the reads and `ref.fasta`
 is a FASTA of the reference corresponding to the two input VCF files.
-The final call set will be `out/final.vcf`.
+The final call set will be `out/final.vcf`. You can use one or more VCF files as input - Minos
+will consume all VCF files listed at the end of the command - it does not have to
+be exactly two files like in the example.
 
 
 ## Joint genotype many samples
