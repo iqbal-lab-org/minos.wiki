@@ -35,7 +35,7 @@ sample3	/path/to/reads3.bam	/path/to/sample3.vcf
 
 The nextflow pipeline file is in the Minos repository here:
 `nextflow/regenotype.nf`. There is also a configuration file
-called `nextflow/contig.nf`. The configuration file comes
+called `nextflow/config.nf`. The configuration file comes
 with two preset options, depending on the size of your
 input data - these are used with the option
 `-preset medium` or `-preset large`.
