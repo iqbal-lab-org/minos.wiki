@@ -52,11 +52,11 @@ information in a tab-delimited file which must have column names `name`, `vcf`, 
 is called `manifest.tsv` in the example command below.
 
 With `minos` installed, use the nextflow file in the minos repository `nextflow/regenotype.nf` and the
-nextflow config file `nextflow/contig.nf`, the command is:
+nextflow config file `nextflow/config.nf`, the command is:
 
 ```
 nextflow run \
-  -c nextflow/contig.nf \
+  -c nextflow/config.nf \
   -profile medium \
   nextflow/regenotype.nf \
   --ref_fasta <PATH/TO/REFERENCE.FASTA> \
