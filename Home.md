@@ -29,6 +29,12 @@ singularity build minos.simg Singularity.def
 
 # Quick start
 
+Basic instructions are below. For more detail, please see the
+help pages [[running on one sample|Minos-in-single-sample-mode]]
+or [[joint genotyping|Minos-for-joint-genotyping]].
+
+
+
 ## Run on a single sample
 
 Supposing you have variant calls for one sample, called by two different tools
