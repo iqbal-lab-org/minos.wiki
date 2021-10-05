@@ -14,9 +14,9 @@ Required input files:
 2. At least one VCF file of calls (with respect to the reference FASTA from 1)
 3. At least one reads file, in FASTA/Q or BAM format.
 
-# Command line
+# Command line examples
 
-Run this command:
+Example command, where we have two VCF files of variants:
 
 ```
 minos adjudicate --reads reads.fastq.gz outdir ref.fasta 1.vcf 2.vcf
@@ -32,16 +32,63 @@ Notes:
 * You can list as many VCF files as you like at the end of the command - in
   that example there are two files.
 
+Example command, where we have two reads files, three VCF files of variants,
+and overwrite the output directory (if it exists already):
 
-## Basic command line options
+```
+minos adjudicate --force --reads reads1.fastq.gz --reads reads2.fastq.gz outdir ref.fasta 1.vcf 2.vcf 3.vcf
+```
 
-To be completed
+Use the `--sample_name` option to put the name of your sample into the final
+VCF file:
+
+```
+minos adjudicate --sample_name sample_42 --reads reads.fastq.gz outdir ref.fasta 1.vcf 2.vcf
+```
 
 
 # Output files
 
-To be completed
+The important output files are:
+1. `final.vcf` - this is a VCF file containing the final call set, and is most
+   likely the only file you need.
+2. `log.txt` - logging information.
+3. `debug.calls_with_zero_cov_alleles.vcf` - this is the initial call set.
+   It includes all sites (and all their alleles) considered by minos, after
+   combining all the original input VCF files. Alleles with no coverage are
+   removed from this to make the final call set in `final.vcf`. If you want
+   a consistent VCF file across multiple runs, eg using the same input VCF
+   files, but each sample has their own reads file, then you may want to
+   use `debug.calls_with_zero_cov_alleles.vcf` to compare the outputs.
+
+
+## Call filters
+
+The VCF file `final.vcf` has these filters implemented in the
+`FILTER` column:
+
+1. `MIN_DP` - requires the total read depth to be at least 2.
+2. `MAX_DP` - requires the total read depth to be less than the mean
+   plus 3 standard deviations.
+3. `MIN_FRS` - "minimum fraction of read support" - requires at least
+   90% of the reads to support the called allele.
+4. `MIN_GCP` - "minimum genotype confidence percentile" - this is
+   a "normalised" genotype confidence score that can be used across
+   samples. It is described in full in the Minos publication.
+   Briefly, the GCP is the percentile of the genotype confidence
+   score inside the expected distribution from the genotyping model.
+   Since read depth is a parameter of the model, this is different for
+   each run of Minos (unless two samples happen to have identical read
+   depth/standard deviation etc).
+   A call must have GCP of at least 0.5% to pass.
+
+All of the default filter cutoffs can be changed, using the options
+`--filter_min_dp`, `--filter_min_frs`, `--filter_min_gcp`, and
+`--filter_max_dp`. However, we recommend keeping the defaults unless
+you have a compelling reason to change them.
+
 
 # Advanced options
 
-To be completed
+We do not recommend changing any options other than those listed
+above.
