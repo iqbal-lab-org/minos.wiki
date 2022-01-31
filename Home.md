@@ -37,8 +37,15 @@ or [[joint genotyping|Minos-for-joint-genotyping]].
 
 ## Run on a single sample
 
-Supposing you have variant calls for one sample, called by two different tools
-in the files `calls1.vcf` and `calls2.vcf`. Run:
+To run on one sample, you will need:
+* A FASTA file of the reference genome.
+* One or more VCF files of variant calls.
+  The only requirement of these files is that they must contain the genotype field `GT`,
+  and correspond to the reference FASTA file.
+* Illumina reads in FASTQ file(s).
+
+For example, if you have two call sets in the files `calls1.vcf` and `calls2.vcf`,
+then run:
 
 ```
 minos adjudicate --reads reads1.fq --reads reads2.fq out ref.fasta calls1.vcf calls2.vcf
@@ -46,7 +53,9 @@ minos adjudicate --reads reads1.fq --reads reads2.fq out ref.fasta calls1.vcf ca
 
 where `reads1.fq` and `reads2.fq` are FASTQ files of the reads and `ref.fasta`
 is a FASTA of the reference corresponding to the two input VCF files.
-The final call set will be `out/final.vcf`. You can use one or more VCF files as input - Minos
+The final call set will be `out/final.vcf`.
+
+You can use one or more VCF files as input - Minos
 will consume all VCF files listed at the end of the command - it does not have to
 be exactly two files like in the example.
 
