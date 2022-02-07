@@ -16,7 +16,7 @@ singularity build minos.img Singularity.def
 
 Build a docker container by cloning this repository and running:
 ```
-docker build -f Dockerfile -t <TAG> .
+docker build --network=host .
 ```
 
 ## From source
