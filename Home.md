@@ -1,5 +1,26 @@
 # Installation
 
+## Singularity
+A singularity build is included for download with each
+[release](https://github.com/iqbal-lab-org/minos/releases)
+(from v0.12.1 onwards).
+
+Alternatively, build a
+[Singularity](https://sylabs.io/singularity/) container by cloning
+this repository and running:
+```
+singularity build minos.img Singularity.def
+```
+
+## Docker
+
+Build a docker container by cloning this repository and running:
+```
+docker build -f Dockerfile -t <TAG> .
+```
+
+## From source
+
 Dependencies:
 
 * Python 3 (tested on version 3.6.9)
@@ -18,13 +39,6 @@ running:
 
 ```
 pip3 install .
-```
-
-Alternatively, instead of running `pip3`, build a
-[Singularity](https://sylabs.io/singularity/) container by running:
-
-```
-singularity build minos.simg Singularity.def
 ```
 
 # Quick start
