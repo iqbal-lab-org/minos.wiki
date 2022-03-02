@@ -1,22 +1,31 @@
 # Installation
 
-## Singularity
-A singularity build is included for download with each
-[release](https://github.com/iqbal-lab-org/minos/releases)
-(from v0.12.1 onwards).
-
-Alternatively, build a
-[Singularity](https://sylabs.io/singularity/) container by cloning
-this repository and running:
-```
-singularity build minos.img Singularity.def
-```
-
 ## Docker
 
-Build a docker container by cloning this repository and running:
+Get a Docker image of the latest release:
+
 ```
-docker build --network=host .
+docker pull ghcr.io/iqbal-lab-org/minos:latest
+```
+
+All Docker images are listed in the
+[packages page](https://github.com/iqbal-lab-org/minos/pkgs/container/minos).
+
+Alternatively, build your own Docker image:
+
+```
+sudo docker build --network=host .
+```
+
+## Singularity
+
+[Releases](https://github.com/iqbal-lab-org/minos/releases)
+include a Singularity image to download (from version 0.12.1 onwards).
+
+Alternatively, build your own Singularity image:
+
+```
+singularity build minos.simg Singularity.def
 ```
 
 ## From source
@@ -32,7 +41,7 @@ Dependencies:
   either `vcflib`, or all three of
   `vcfbreakmulti`, `vcfallelicprimitives`, and `vcfuniq` must be installed.
 * Optionally, [nextflow](https://www.nextflow.io/) and [ivcfmerge](https://github.com/iqbal-lab-org/ivcfmerge) if you want to use the
-  pipeline to joint genotype a large number of samples.
+  pipeline to regenotype a large number of samples.
 
 Install by cloning this repository (or downloading the latest release), and
 running:
@@ -40,6 +49,7 @@ running:
 ```
 pip3 install .
 ```
+
 
 # Quick start
 
