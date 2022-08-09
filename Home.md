@@ -115,6 +115,6 @@ If you want to use singularity instead of having `minos` installed, then tell ne
 
 Minos: variant adjudication and joint genotyping of cohorts of bacterial genomes.
 
-Martin Hunt, Brice Letcher, Kerri M Malone, Giang Nguyen, Michael B Hall, Rachel M Colquhoun, Leandro Lima, Michael Schatz, Srividya Ramakrishnan, The CRyPTIC Consortium, Zamin Iqbal.
+Martin Hunt, Brice Letcher, Kerri M Malone, Giang Nguyen, Michael B Hall, Rachel M Colquhoun, Leandro Lima, Michael Schatz, Srividya Ramakrishnan, The CRyPTIC Consortium, Zamin Iqbal. Genome Biology 23, 147 (2022).
 
-doi: https://doi.org/10.1101/2021.09.15.460475
+doi: https://doi.org/10.1186/s13059-022-02714-x
