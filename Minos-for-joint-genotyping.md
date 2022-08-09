@@ -31,6 +31,10 @@ sample2	/path/to/reads2.bam	/path/to/sample2.vcf
 sample3	/path/to/reads3.bam	/path/to/sample3.vcf
 ```
 
+The same rules apply for input VCF files as in single sample mode. Please see the
+[[Input VCF files|Minos-in-single-sample-mode#input-vcf-files]] section
+for details in which variants/alleles are used.
+
 # Run the pipeline
 
 The nextflow pipeline file is in the Minos repository here:
