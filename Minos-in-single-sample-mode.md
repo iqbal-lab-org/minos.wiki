@@ -14,6 +14,30 @@ Required input files:
 2. At least one VCF file of calls (with respect to the reference FASTA from 1)
 3. At least one reads file, in FASTA/Q or BAM format.
 
+# Input VCF files
+
+Only VCF records that have the `GT` field present are used from the input VCF file(s).
+All other records are ignored. Further, only the called alleles from each VCF record are
+used, and only alleles that comprise of one or more A,G,C,T characters.
+Here is an example VCF input file (header missing for brevity):
+
+```
+ref_name 100 . C A          . . . GT  0/0
+ref_name 101 . C <FOO>      . . . GT  1/1
+ref_name 102 . T A,G        . . . GT  0/1
+ref_name 103 . G A,C,<BAR>  . . . GT  1/2
+ref_name 104 . C T          . . . foo bar
+```
+
+The resulting variants that would be considered for genotyping are:
+`T102A`, `G103A`, `G103C`. All others are excluded:
+* `C100A` has reference genotype
+* `C101<FOO>` only has a non-ACGT allele genotyped
+* `T102G` was not genotyped (this position was genotyped as the `T` or `A` allele)
+* `T103<BAR>` was not genotyped and is non-ACGT
+* `C104T` has no `GT` field.
+
+
 # Command line examples
 
 Example command, where we have two VCF files of variants:
