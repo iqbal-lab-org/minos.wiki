@@ -53,10 +53,14 @@ pip3 install .
 
 # Quick start
 
-Basic instructions are below. For more detail, please see the
+Basic instructions are below.
+For more detail, please see the
 help pages [[running on one sample|Minos-in-single-sample-mode]]
 or [[joint genotyping|Minos-for-joint-genotyping]].
 
+
+See the [[Minos test data|Minos-test-data]] page for 
+how to test the installation using toy data.
 
 
 ## Run on a single sample
