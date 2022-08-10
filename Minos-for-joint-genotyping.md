@@ -42,7 +42,7 @@ The nextflow pipeline file is in the Minos repository here:
 called `nextflow/config.nf`. The configuration file comes
 with two preset options, depending on the size of your
 input data - these are used with the option
-`-preset medium` or `-preset large`.
+`-profile medium` or `-profile large`.
 The "medium" profile has been successfully used on
 around 400 samples. The "large" profile should be used for larger
 sample sizes - it is known to work on around 70,000 _M. tuberculosis_
@@ -73,6 +73,34 @@ use nextflow. But note that:
   in a "work directory", which is specified
   using the option `-w /foo/bar` and is created by nextflow if it does not exist.
   The default is `work` in your current working directory.
+
+
+## Pipeline options
+
+The options to the pipeline that you are most likely to change are listed below.
+The default values are sometimes different, depending on if you use the
+profile `medium` or `large`. Specifying them on the command line
+overrides the value used by the profile option.
+
+* `--max_variants_per_sample` (default 5000). If a sample's input VCF file has
+  more than this many variants, the sample is excluded. The idea being that if it
+  is too far from the reference genome then it is probably contaminated.
+* `--max_genome_proportion_per_sample` (default 0.05). This is saying (approximately)
+  that if the sample is more than 5% away from the reference, then it is excluded.
+  The actual test is: (total length of REF alleles) / (genome size) > 0.05.
+* `--max_ref_allele_len` (default 50). Variants with a REF allele length longer than
+  this are excluded. This is to prevent combinatoric explosions caused by one
+  sample having a long deletion, and other samples having SNPs at the same position.
+* `--max_alleles_per_site` (default 500). After merging all input variants, when
+  the final variant site is made for the graph mapping, this is the limit on the
+  total number of alleles at the site. If generating all combinations of variants
+  at the site is more than 500, then instead only the variant combinations actually
+  seen in each sample is used. For example, if the reference is ATC, and samples have
+  the ALTs A, GTC, ATG, then the combinations of the ALTs are A, GTC, GTG, ATC, ATG.
+  If the cutoff was 4 (more than the 5 ALTs), then only A, GTC, ATG would be used.
+* `--number_of_ref_chunks` (default medium=100,large=300). To save RAM, the reference
+  is split into chunks. More chunks will reduce RAM, at the cost longer run time.
+
 
 # Output files
 
