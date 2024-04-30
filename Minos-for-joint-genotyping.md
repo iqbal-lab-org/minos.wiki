@@ -82,6 +82,7 @@ The default values are sometimes different, depending on if you use the
 profile `medium` or `large`. Specifying them on the command line
 overrides the value used by the profile option.
 
+* `--make_distance_matrix`. Add this option to make a distance matrix of all samples.
 * `--max_variants_per_sample` (default 5000). If a sample's input VCF file has
   more than this many variants, the sample is excluded. The idea being that if it
   is too far from the reference genome then it is probably contaminated.
