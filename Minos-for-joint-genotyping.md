@@ -7,7 +7,8 @@ favourite method, and have a VCF file for each sample. The joint genotyping
 pipeline will genotype all samples at all sites/alleles found across _all_
 of the input VCF files. The output is one VCF per sample, where the sites
 and alleles are identical in all VCF files, and also one single "wide" VCF
-file that contains all samples and their calls.
+file that contains all samples and their calls. It can also optionally
+make a distance matrix of all the samples.
 
 The joint genotyping pipeline is written in [nextflow](https://www.nextflow.io/),
 so that must be installed. The pipeline also requires
